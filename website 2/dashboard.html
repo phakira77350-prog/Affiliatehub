@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Affiliate Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <h1>📊 Admin Dashboard</h1>
+            <div class="header-actions">
+                <span id="admin-welcome" class="admin-welcome"></span>
+                <button id="logout-btn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <main class="dashboard-main">
+            <!-- Add New Product Section -->
+            <section class="dashboard-section add-product-section">
+                <h2>➕ Add New Product</h2>
+                <form id="add-product-form" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Product Name *</label>
+                            <input 
+                                type="text" 
+                                id="product-name" 
+                                placeholder="Enter product name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-platform">Platform *</label>
+                            <select id="product-platform" required>
+                                <option value="">Select Platform</option>
+                                <option value="Amazon">Amazon</option>
+                                <option value="Flipkart">Flipkart</option>
+                                <option value="eBay">eBay</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-description">Description</label>
+                            <textarea 
+                                id="product-description" 
+                                placeholder="Enter product description"
+                                rows="3"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-image">Image URL *</label>
+                            <input 
+                                type="url" 
+                                id="product-image" 
+                                placeholder="https://example.com/image.jpg"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-affiliate">Affiliate Link *</label>
+                            <input 
+                                type="url" 
+                                id="product-affiliate" 
+                                placeholder="https://affiliate-link.com"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Add Product</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+                <div id="form-message" class="message"></div>
+            </section>
+
+            <!-- Products List Section -->
+            <section class="dashboard-section products-list-section">
+                <h2>📦 Manage Products</h2>
+                <div id="products-table-container">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Platform</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-tbody">
+                            <!-- Products will be loaded here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-products-dashboard" class="no-products">
+                    <p>No products added yet. Create your first product above.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Edit Product</h2>
+            <form id="edit-product-form" class="product-form">
+                <input type="hidden" id="edit-product-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-product-name">Product Name *</label>
+                        <input 
+                            type="text" 
+                            id="edit-product-name" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-product-platform">Platform *</label>
+                        <select id="edit-product-platform" required>
+                            <option value="Amazon">Amazon</option>
+                            <option value="Flipkart">Flipkart</option>
+                            <option value="eBay">eBay</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-product-description">Description</label>
+                        <textarea 
+                            id="edit-product-description" 
+                            rows="3"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-product-image">Image URL *</label>
+                        <input 
+                            type="url" 
+                            id="edit-product-image" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-product-affiliate">Affiliate Link *</label>
+                        <input 
+                            type="url" 
+                            id="edit-product-affiliate" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Update Product</button>
+                    <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
